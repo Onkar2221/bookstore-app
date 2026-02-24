@@ -1,0 +1,36 @@
+const mongoose = require("mongoose");
+
+const bookSchema = new mongoose.Schema(
+  {
+    BookName: {
+      type: String,
+      required: true,
+    },
+    BookTitle: {
+      type: String,
+      required: true,
+    },
+    Author: {
+      type: String,
+      required: true,
+    },
+    SellingPrice: {
+      type: String,
+      required: true,
+    },
+    PublishDate: {
+      type: String,
+      required: true,
+    },
+  },
+  { timestamps: true },
+);
+
+// { timestamps: true } ==
+// createdAt
+// updatedAt   automatically added
+
+//  here collection name is = books
+
+const Book = mongoose.model("books", bookSchema);
+module.exports = { Book };
