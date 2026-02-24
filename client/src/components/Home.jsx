@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import bookBaseUrl from "../../axiosInstance";
 
 const Home = () => {
@@ -52,6 +52,33 @@ const Home = () => {
 
   console.log(bookForm);
 
+  //  Below code is fetched data
+
+  const getAllBookList = async () => {
+    try {
+      const fetchedData = await bookBaseUrl.get("/bookList");
+      console.log("BookList Data - ", fetchedData);
+      // step 2 == Call API and store data
+      // setBook(fetchedData); // store API Data   Axios returns full response object.
+      setBook(fetchedData.data.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  // getAllBookList();
+  // Now my book list i see in console, now dat is fetched on screen
+
+  // step 1 == create storage of my component
+  const [book, setBook] = useState([]);
+
+  // step 3 = Run API when page loads.   This runs API one time when page loads.
+
+  useEffect(() => {
+    getAllBookList();
+  }, []);
+
+  
   return (
     <div className="w-full px-5 min-h-[calc(100vh-60px)]">
       <div className="w-full  grid  grid-cols-5  gap-3  my-4">
@@ -157,14 +184,37 @@ const Home = () => {
               </tr>
             </thead>
             <tbody className="w-full bg-white divide-y divide-gray-200">
-              <tr>
-                <td className="px-6 py-3 whitespace-nowrap">NAME</td>
-                <td className="px-6 py-3 whitespace-nowrap">NAME</td>
-                <td className="px-6 py-3 whitespace-nowrap">NAME</td>
-                <td className="px-6 py-3 whitespace-nowrap">NAME</td>
-                <td className="px-6 py-3 whitespace-nowrap">NAME</td>
-                <td className="px-6 py-3 whitespace-nowrap">NAME</td>
-              </tr>
+              {book.map((value, index) => (
+                <tr>
+                  <td className="px-6 py-3 whitespace-nowrap">
+                    {value.BookName}
+                  </td>
+                  <td className="px-6 py-3 whitespace-nowrap">
+                    {value.BookTitle}
+                  </td>
+                  <td className="px-6 py-3 whitespace-nowrap">
+                    {value.Author}
+                  </td>
+                  <td className="px-6 py-3 whitespace-nowrap">
+                    {value.SellingPrice}
+                  </td>
+                  <td className="px-6 py-3 whitespace-nowrap">
+                    {value.PublishDate}
+                  </td>
+
+                  <td className="px-6 py-3 whitespace-nowrap">
+                    <div className="flex gap-3">
+                      <button className="bg-green-600 hover:bg-green-700 text-white px-4 py-1 rounded-md text-sm font-medium transition duration-200">
+                        Edit
+                      </button>
+
+                      <button className="bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded-md text-sm font-medium transition duration-200">
+                        Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
